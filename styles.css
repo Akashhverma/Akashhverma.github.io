@@ -839,3 +839,5 @@ html[data-theme="light"] .work-section::before { background: #f5f7fb; }
   .hero-socials { margin-top: 4px; }
   .hero-tags { margin-top: 7px; margin-bottom: 7px; }
 }
+.hero-actions { margin-top: 12px; }
+.timeline-project-kicker { margin-top: 14px; }
