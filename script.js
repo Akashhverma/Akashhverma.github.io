@@ -6,8 +6,27 @@ const header = document.querySelector(".topbar");
 const navToggle = document.querySelector(".nav-toggle");
 const siteNav = document.querySelector(".site-nav");
 const year = document.querySelector("#year");
+const themeToggle = document.querySelector(".theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
 
 if (year) year.textContent = new Date().getFullYear();
+
+const applyTheme = (theme) => {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  themeToggle?.setAttribute("aria-pressed", String(isLight));
+  themeToggle?.setAttribute("aria-label", isLight ? "Switch to night mode" : "Switch to day mode");
+  const icon = themeToggle?.querySelector("span");
+  if (icon) icon.textContent = isLight ? "☾" : "☼";
+  themeMeta?.setAttribute("content", isLight ? "#f5f7fb" : "#081426");
+};
+
+applyTheme(document.documentElement.dataset.theme || "dark");
+themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(nextTheme);
+  try { localStorage.setItem("portfolio-theme", nextTheme); } catch { /* Theme still changes for this visit. */ }
+});
 
 const updateHeader = () => {
   header?.classList.toggle("has-scrolled", window.scrollY > 8);
