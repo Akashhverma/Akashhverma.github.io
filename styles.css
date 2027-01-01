@@ -817,3 +817,21 @@ html[data-theme="light"] .education-school-iit { color: #087e73 !important; }
   .project-copy h3 { font-size: 21px; }
   .project-copy p { font-size: 10px; }
 }
+
+/* Keep hero links in the first view and let the portrait stay uncluttered. */
+.hero { min-height: 610px; padding-top: 70px; padding-bottom: 82px; }
+.hero-socials { margin-top: 8px; }
+.hero-tags { margin-top: 11px; margin-bottom: 14px; }
+.portrait-stage { box-shadow: none; }
+.portrait-stage::before, .portrait-label, .portrait-badge, .portrait-caption { display: none; }
+.work-section { position: relative; isolation: isolate; }
+.work-section::before { position: absolute; z-index: -1; inset: 0; content: ""; background: var(--paper); }
+html[data-theme="light"] .work-section::before { background: #f5f7fb; }
+@media (max-width: 900px) {
+  .hero { min-height: 0; padding-top: 48px; padding-bottom: 65px; }
+}
+@media (max-width: 650px) {
+  .hero { padding-top: 4px; padding-bottom: 42px; gap: 9px; }
+  .hero-socials { margin-top: 7px; }
+  .hero-tags { margin-top: 9px; margin-bottom: 10px; }
+}
